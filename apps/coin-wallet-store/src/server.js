@@ -104,7 +104,7 @@ export class CoinWalletStoreServer {
   constructor(options = {}) {
     const internalPort = process.env.PAYMENT_API_PORT || 6100;
     this.gatewayApiUrl = options.gatewayApiUrl || process.env.PAYMENT_API_URL || process.env.PAYMENT_API_INTERNAL_URL || `http://127.0.0.1:${internalPort}`;
-    this.merchantId = options.merchantId || process.env.COIN_STORE_MERCHANT_ID || '00000000-0000-0000-0000-000000000001';
+    this.merchantId = options.merchantId || process.env.COIN_STORE_MERCHANT_ID || (()=>{try{const db=new DatabaseSync(path.resolve(__dirname,'../../../data/youpi.sqlite'),{readOnly:true});const r=db.prepare("SELECT id FROM merchants WHERE slug='joinxn' OR name='JoinXN' LIMIT 1").get();db.close();return r?.id;}catch{return null;}})() || '00000000-0000-0000-0000-000000000001';
     this.webhookSecret = options.webhookSecret || getCoinStoreWebhookSecret();
 
     // Canonical public origin of this store. Post-payment return URLs are built from this
