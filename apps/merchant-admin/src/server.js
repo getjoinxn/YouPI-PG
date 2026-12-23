@@ -172,7 +172,7 @@ export class AdminServer {
 
 
       // Stand Proxy: /stand, /stand/print, /stand/qr.svg -> Checkout Portal (Port 7000)
-      if (pathname.startsWith('/stand')) {
+      if (pathname.startsWith('/stand') || pathname.startsWith('/checkout') || pathname === '/checkout.js' || pathname === '/youpi.js' || pathname.startsWith('/api/checkout')) {
         const checkoutUrl = process.env.CHECKOUT_PORTAL_URL || 'http://localhost:7000';
         const targetUrl = new URL(req.url, checkoutUrl);
         const requestClient = targetUrl.protocol === 'https:' ? https : http;
