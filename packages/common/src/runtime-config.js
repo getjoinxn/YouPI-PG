@@ -137,15 +137,15 @@ export function resolveRuntimeUrls(options = {}) {
       domain,
       prefix,
       routes,
-      checkoutUrl: getRoute('checkout')?.publicUrl || `https://${prefix}.${domain}`,
-      checkoutHostname: getRoute('checkout')?.publicHostname || `${prefix}.${domain}`,
-      apiUrl: getRoute('api')?.publicUrl || `https://${prefix}-api.${domain}`,
+      
+      checkoutUrl: process.env.BASE_CHECKOUT_URL || getRoute('checkout')?.publicUrl || `https://${prefix}.${domain}`, checkoutHostname: getRoute('checkout')?.publicHostname || `${prefix}.${domain}`,
+      apiUrl: process.env.BASE_PAYMENT_API_URL || getRoute('api')?.publicUrl || `https://${prefix}-api.${domain}`,
       apiHostname: getRoute('api')?.publicHostname || `${prefix}-api.${domain}`,
-      adminUrl: getRoute('admin')?.publicUrl || `https://${prefix}-admin.${domain}`,
+      adminUrl: process.env.BASE_ADMIN_URL || getRoute('admin')?.publicUrl || `https://${prefix}-admin.${domain}`,
       adminHostname: getRoute('admin')?.publicHostname || `${prefix}-admin.${domain}`,
       gmailUrl: getRoute('gmail')?.publicUrl || `https://${prefix}-gmail.${domain}`,
       gmailHostname: getRoute('gmail')?.publicHostname || `${prefix}-gmail.${domain}`,
-      storeUrl: getRoute('store')?.publicUrl || `https://${prefix}-store.${domain}`,
+      paymentApiUrl: process.env.BASE_PAYMENT_API_URL || getRoute('api')?.publicUrl, storeUrl: process.env.BASE_STORE_URL || getRoute('store')?.publicUrl || `https://${prefix}-store.${domain}`,
       storeHostname: getRoute('store')?.publicHostname || `${prefix}-store.${domain}`
     };
   }
