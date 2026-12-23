@@ -614,7 +614,7 @@ export class CoinWalletStoreServer {
             }));
           } catch (err) {
             res.writeHead(500, { 'Content-Type': 'application/json' });
-            console.error('[Coin Wallet Store] createPayment failed:', err.message); res.end(JSON.stringify({ error: 'Unable to create payment', details: err.message }));
+            console.error('[Coin Wallet Store] createPayment failed:', err.message); res.end(JSON.stringify({ error: 'Unable to create payment: ' + err.message + ' merchant=' + this.merchantId, details: err.message }));
           }
         });
         return;
